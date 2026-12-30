@@ -27,6 +27,7 @@ textarea{min-height:84px;resize:vertical}
 .opts span{display:flex;align-items:center;min-height:52px;height:100%;padding:8px 12px;border:1px solid #8a968e;border-radius:10px;background:var(--card);line-height:1.25}
 .three span{justify-content:center;text-align:center;flex-direction:column}
 .three small{color:var(--mut);font-size:13px}
+.pick{position:relative}.pick input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.pick span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:10px 14px;border:2px dashed var(--g);border-radius:10px;background:var(--card);color:var(--g);font-weight:600;overflow-wrap:anywhere}.pick .ok{border-style:solid;background:var(--soft)}.pick input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
 .opts input:checked+span{border-color:var(--g);background:var(--soft);box-shadow:inset 0 0 0 1px var(--g);font-weight:700}
 .opts input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
@@ -44,6 +45,8 @@ nav button[aria-current=page]{color:var(--g);border-top-color:var(--g)}
 <script>
 // The Gmail that receives leave requests. It must be the one connected to the payroll app.
 const OFFICE_EMAIL = "willisptwong@gmail.com";
+// Google script in the office account that emails medical leave and its MC to the office (leave-app/mc-script/Code.gs).
+const MC_URL = "https://script.google.com/macros/s/AKfycbzzroLKiAE-Qr5xJ_xwK0R_lqIGQl8rXVKoQm5Ivw6WEJibbw-49IANNaP2A7z69ZqMnw/exec";
 </script>
 <script>
 "use strict";
@@ -59,7 +62,8 @@ const T = {
     none: "No requests yet.", didSend: "Did you tap Send in your email?", yes: "Yes, sent", no: "No, open it again", sent: "Sent to office", del: "Delete",
     answer: "The office replies to your email with approved or not approved.", lang: "Language", save: "Save",
     eLong: "One request can cover up to 120 days. Send a second request for the rest.",
-    mcNote: "Attach your MC: after your email opens, add a photo of the MC before you tap Send. Or give the MC to the office.",
+    mcLabel: "Medical certificate (MC)", mcPick: "Take or choose a photo of the MC", mcNote: "Required. You cannot submit medical leave without it. The MC goes only to the office.", eMc: "Add a photo of your medical certificate (MC). Medical leave cannot be submitted without it.", eMcType: "The MC must be a photo or a PDF.", eMcBig: "This file is over 10 MB. Take a photo of the MC instead.",
+    email: "Your email", emailP: "The office replies to this address.", eEmail: "Enter your email address, for example ali@gmail.com.", sendMc: "Send to office", sending: "Sending…", eSend: "Not sent. Check your internet and press Send again.", mcOld: "This was not sent. Medical leave now needs the MC in the form, so please apply again.",
     lateinT: "Time you will come in", earlyT: "Time you will leave", hrNote: "If approved, pay for the hours you are away is deducted. Your annual leave is not used.", eTime: "Choose a time between 8:30 am and 5:00 pm.",
     amount: "Amount (RM)", eAmount: "Enter the amount in ringgit, for example 300.", advNote: "You can ask for up to half of the pay you have earned so far this month. The office checks the amount. If approved, all of it is taken off this month's pay.",
     help: "Email did not open?", helpP: "Send this from your own email to the office. Copy both parts.", to2: "Send to", text: "Message", copyTo: "Copy email address", copyText: "Copy message", copied: "Copied",
@@ -74,7 +78,8 @@ const T = {
     none: "Belum ada permohonan.", didSend: "Adakah anda sudah tekan Hantar dalam emel?", yes: "Ya, sudah", no: "Belum, buka semula", sent: "Dihantar ke pejabat", del: "Padam",
     answer: "Pejabat akan membalas emel anda sama ada diluluskan atau tidak.", lang: "Bahasa", save: "Simpan",
     eLong: "Satu permohonan boleh meliputi sehingga 120 hari. Hantar permohonan kedua untuk baki hari.",
-    mcNote: "Lampirkan MC: selepas emel dibuka, tambah gambar MC sebelum tekan Hantar. Atau serahkan MC kepada pejabat.",
+    mcLabel: "Sijil cuti sakit (MC)", mcPick: "Ambil atau pilih gambar MC", mcNote: "Wajib. Anda tidak boleh menghantar cuti sakit tanpanya. MC hanya dihantar kepada pejabat.", eMc: "Tambah gambar sijil cuti sakit (MC). Cuti sakit tidak boleh dihantar tanpanya.", eMcType: "MC mestilah gambar atau PDF.", eMcBig: "Fail ini melebihi 10 MB. Ambil gambar MC sebagai ganti.",
+    email: "Emel anda", emailP: "Pejabat akan membalas ke alamat ini.", eEmail: "Masukkan alamat emel anda, contohnya ali@gmail.com.", sendMc: "Hantar ke pejabat", sending: "Sedang dihantar…", eSend: "Tidak dihantar. Semak internet anda dan tekan Hantar sekali lagi.", mcOld: "Ini belum dihantar. Cuti sakit kini memerlukan MC dalam borang, jadi sila mohon semula.",
     lateinT: "Waktu anda akan masuk", earlyT: "Waktu anda akan balik", hrNote: "Jika diluluskan, gaji untuk jam anda tiada akan dipotong. Cuti tahunan anda tidak digunakan.", eTime: "Pilih waktu antara 8:30 pagi dan 5:00 petang.",
     amount: "Jumlah (RM)", eAmount: "Masukkan jumlah dalam ringgit, contohnya 300.", advNote: "Anda boleh memohon sehingga separuh daripada gaji yang telah anda peroleh setakat ini pada bulan ini. Pejabat akan menyemak jumlahnya. Jika diluluskan, semuanya akan dipotong daripada gaji bulan ini.",
     help: "Emel tidak dibuka?", helpP: "Hantar ini daripada emel anda sendiri kepada pejabat. Salin kedua-dua bahagian.", to2: "Hantar kepada", text: "Mesej", copyTo: "Salin alamat emel", copyText: "Salin mesej", copied: "Disalin",
@@ -84,7 +89,8 @@ const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", 
 const blank = () => ({ type: "", portion: "full", from: "", to: "", time: "", amount: "", note: "" });
 const KEY = "staff-leave";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
-const S = Object.assign({ lang: "en", name: "", form: blank(), reqs: [] }, load());
+const S = Object.assign({ lang: "en", name: "", email: "", form: blank(), reqs: [] }, load());
+let mcFile = null, busy = false; // the MC is never saved on the phone
 let view = S.name ? "apply" : "setup", err = "";
 const t = k => T[S.lang][k];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -123,20 +129,20 @@ const V = {
   settings: () => `<h1>${t("settings")}</h1><form id="setup" novalidate>${langPick()}
     <div class="f"><label for="name">${t("name")}</label><input id="name" autocomplete="name" autocapitalize="characters" maxlength="80" value="${esc(S.name)}"></div>${errHTML()}<button class="pri">${t("save")}</button></form>`,
   apply: () => {
-    const f = S.form, adv = f.type === "advance", hr = HOURS.includes(f.type), half = hr || f.portion !== "full";
+    const f = S.form, med = NEEDS_MC.includes(f.type), adv = f.type === "advance", hr = HOURS.includes(f.type), half = hr || f.portion !== "full";
     return `<div class="top"><span class="mut">${esc(S.name)}</span><button class="link" data-go="settings">${t("settings")}</button></div><h1>${t("welcome")}</h1><form id="apply" novalidate>
     <fieldset><legend>${t("type")}</legend><div class="opts">${TYPES.map(k => radio("type", k, t(k), f.type === k)).join("")}</div></fieldset>
     ${hr || adv ? "" : `<fieldset><legend>${t("length")}</legend><div class="opts three">${radio("portion", "full", t("full"), !half)}${["am", "pm"].map(p => radio("portion", p, `${t(p)}<small>${t(p + "T")}</small>`, f.portion === p)).join("")}</div></fieldset>`}
     ${adv ? `<div class="f"><label for="amount">${t("amount")}</label><input id="amount" inputmode="decimal" autocomplete="off" maxlength="12" value="${esc(f.amount)}"></div>` : `<div class="f ${half && !hr ? "" : "two"}"><div><label for="from">${t(half ? "date" : "from")}</label><input id="from" type="date" value="${f.from}"></div>${hr ? `<div><label for="time">${t(f.type + "T")}</label><input id="time" type="time" value="${esc(f.time)}"></div>` : half ? "" : `<div><label for="to">${t("to")}</label><input id="to" type="date" min="${f.from}" value="${f.to}"></div>`}</div>`}
     <div class="f"><label for="note">${t("reason")}</label><textarea id="note" required maxlength="200">${esc(f.note)}</textarea></div>
     ${hr || adv ? `<p class="mc">${t(adv ? "advNote" : "hrNote")}</p>` : ""}
-    ${NEEDS_MC.includes(f.type) ? `<p class="mc">${t("mcNote")}</p>` : ""}
-    ${errHTML()}<button class="pri">${t("send")}</button><p class="mut" style="margin-top:12px">${t("sendP")}</p></form>`;
+    ${med ? `<div class="f"><label for="mc">${t("mcLabel")}</label><div class="pick"><input id="mc" type="file" accept="image/*,application/pdf" required><span class="${mcFile ? "ok" : ""}">${mcFile ? `✓ ${esc(mcFile.name)}` : t("mcPick")}</span></div><p class="mut" style="margin:8px 0 0">${t("mcNote")}</p></div>
+    <div class="f"><label for="email">${t("email")}</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="100" value="${esc(S.email)}"><p class="mut" style="margin:8px 0 0">${t("emailP")}</p></div>` : ""}
+    ${errHTML()}<button class="pri" ${busy ? "disabled" : ""}>${t(busy ? "sending" : med ? "sendMc" : "send")}</button>${med ? "" : `<p class="mut" style="margin-top:12px">${t("sendP")}</p>`}</form>`;
   },
   mine: () => `<h1>${t("mine")}</h1>${S.reqs.length ? `<p class="mut">${t("answer")}</p>` : `<p>${t("none")}</p>`}${S.reqs.slice().reverse().map(r => `<section class="req"><h2>${t(r.type)}</h2>
     <p>${range(r, fmt)}${r.amount ? ` · ${rm(r.amount)}` : r.time ? ` · ${t12(r.time)}` : r.portion === "full" ? "" : ` · ${t(r.portion)}`}</p>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ""}
-    ${!r.sent && NEEDS_MC.includes(r.type) ? `<p class="mc">${t("mcNote")}</p>` : ""}
-    ${r.sent ? `<p class="ok">${t("sent")}</p>` : `<div class="ask"><b>${t("didSend")}</b><div class="two"><button data-act="yes" data-id="${r.id}">${t("yes")}</button><button data-act="again" data-id="${r.id}">${t("no")}</button></div><details><summary>${t("help")}</summary><p>${t("helpP")}</p><b>${t("to2")}</b><p class="copy">${esc(OFFICE_EMAIL)}</p><button data-act="copyTo" data-id="${r.id}">${t("copyTo")}</button><b>${t("text")}</b><p class="copy">${esc(compose(r).body)}</p><button data-act="copyText" data-id="${r.id}">${t("copyText")}</button></details><button class="link" data-act="del" data-id="${r.id}">${t("del")}</button></div>`}</section>`).join("")}`,
+    ${r.sent ? `<p class="ok">${t("sent")}</p>` : NEEDS_MC.includes(r.type) ? `<p class="mc">${t("mcOld")}</p><button class="link" data-act="del" data-id="${r.id}">${t("del")}</button>` : `<div class="ask"><b>${t("didSend")}</b><div class="two"><button data-act="yes" data-id="${r.id}">${t("yes")}</button><button data-act="again" data-id="${r.id}">${t("no")}</button></div><details><summary>${t("help")}</summary><p>${t("helpP")}</p><b>${t("to2")}</b><p class="copy">${esc(OFFICE_EMAIL)}</p><button data-act="copyTo" data-id="${r.id}">${t("copyTo")}</button><b>${t("text")}</b><p class="copy">${esc(compose(r).body)}</p><button data-act="copyText" data-id="${r.id}">${t("copyText")}</button></details><button class="link" data-act="del" data-id="${r.id}">${t("del")}</button></div>`}</section>`).join("")}`,
 };
 function render() {
   document.documentElement.lang = S.lang;
@@ -158,23 +164,61 @@ async function copy(text) {
   const x = document.createElement("textarea"); x.value = text; document.body.append(x); x.select(); document.execCommand("copy"); x.remove();
 }
 
+// A phone photo is made smaller so it sends quickly but stays readable. A PDF, or a photo the browser cannot open, goes as it is.
+async function mcData(file) {
+  let blob = file;
+  if (file.type !== "application/pdf") try {
+    const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const small = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.85)); if (small && small.size) blob = small;
+  } catch (e) {}
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(blob); });
+}
+// Medical leave goes straight to the office with the MC. It counts as sent only when the office script confirms it.
+async function sendMedical(x) {
+  // The same id is used if they press Send again for the same request, so the office never gets it twice.
+  const key = JSON.stringify([x, S.form.note, mcFile.name, mcFile.size]);
+  if (!S.try || S.try.key !== key) S.try = { key, id: newId() };
+  const r = { id: S.try.id, ...x, note: S.form.note.trim().replace(/\s+/g, " "), sent: true };
+  busy = true; err = ""; save(); render();
+  let ok = false;
+  try {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
+    // text/plain keeps this a simple request, which Google scripts need.
+    const a = await fetch(MC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: stop.signal, body: JSON.stringify({ id: r.id, type: r.type, portion: r.portion, from: r.from, to: r.to, name: S.name, email: S.email, note: r.note, file: await mcData(mcFile) }) });
+    const j = await a.json(); clearTimeout(timer); ok = j.ok === true && j.id === r.id;
+  } catch (e) {}
+  busy = false;
+  if (!ok) return fail(t("eSend"));
+  S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); S.try = null; mcFile = null; save(); go("mine");
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function send(x) {
-  const r = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...x, note: S.form.note.trim().replace(/\s+/g, " "), sent: false };
+  const r = { id: newId(), ...x, note: S.form.note.trim().replace(/\s+/g, " "), sent: false };
   open(r);
   S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); save(); go("mine");
 }
 document.addEventListener("input", e => {
   const x = e.target;
+  if (x.id === "email") { S.email = x.value.trim(); save(); }
   if (["from", "to", "time", "amount", "note"].includes(x.id)) { S.form[x.id] = x.value; save(); }
 });
 document.addEventListener("change", e => {
   const x = e.target;
   if (x.name === "lang") { const n = document.getElementById("name").value; S.lang = x.value; save(); render(); document.getElementById("name").value = n; return; }
   if (x.name === "type" || x.name === "portion") { S.form[x.name] = x.value; err = ""; save(); render(); document.querySelector(`[name=${x.name}]:checked`).focus({ preventScroll: true }); }
+  if (x.id === "mc") {
+    const f = x.files[0]; if (!f) return; mcFile = null;
+    if (!/^image\//.test(f.type) && f.type !== "application/pdf" && !/\.(jpe?g|png|hei[cf]|webp|pdf)$/i.test(f.name)) return fail(t("eMcType"));
+    if (f.size > 10 * 1024 * 1024 && !/^image\/(jpeg|png|webp)/.test(f.type)) return fail(t("eMcBig"));
+    mcFile = f; err = ""; render(); return;
+  }
   if (x.id === "from") { if (!S.form.to || S.form.to < x.value) S.form.to = x.value; err = ""; save(); render(); }
 });
 document.addEventListener("submit", e => {
-  e.preventDefault();
+  e.preventDefault(); if (busy) return;
   if (e.target.getAttribute("id") === "setup") {
     const name = document.getElementById("name").value.trim().replace(/\s+/g, " ");
     if (!name) return fail(t("eName"));
@@ -194,10 +238,15 @@ document.addEventListener("submit", e => {
   if (to < f.from) return fail(t("eOrder"));
   if ((Date.parse(to) - Date.parse(f.from)) / 864e5 > 120) return fail(t("eLong")); // the payroll reader skips longer ones
   if (f.note.trim().length < 3) return fail(t("eReason"));
+  if (NEEDS_MC.includes(f.type)) {
+    if (!mcFile) return fail(t("eMc"));
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(S.email)) return fail(t("eEmail"));
+    return sendMedical({ type: f.type, portion, from: f.from, to });
+  }
   send({ type: f.type, portion, from: f.from, to, ...(hr ? { time: f.time } : {}) });
 });
 document.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("button"); if (!b || busy) return;
   if (b.dataset.go) return go(b.dataset.go);
   const a = b.dataset.act, r = S.reqs.find(x => x.id === b.dataset.id);
   if (a === "yes") { r.sent = true; save(); render(); }
