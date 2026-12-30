@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Staff leave form</title>
+<title>Staff leave and advance form</title>
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light;--bg:#f5f6f4;--card:#fff;--ink:#14211a;--mut:#56635b;--line:#cfd6d0;--g:#00784a;--soft:#e2f2ea;--bad:#b3261e}
@@ -50,36 +50,38 @@ const OFFICE_EMAIL = "willisptwong@gmail.com";
 // Leave types use the payroll app's own codes.
 const T = {
   en: {
-    al: "Annual leave", sick: "Sick leave (MC)", hosp: "Hospitalisation", mat: "Maternity leave", pat: "Paternity leave", unpaid: "Unpaid leave", latein: "Come in late", early: "Leave early", other: "Other",
-    welcome: "Apply for leave", welcomeP: "Enter your name as it appears on your payslip. This phone remembers it.", name: "Full name", start: "Continue",
-    apply: "Apply for leave", mine: "My requests", settings: "Settings", type: "Type of leave", length: "How long",
+    al: "Annual leave", sick: "Sick leave (MC)", hosp: "Hospitalisation", mat: "Maternity leave", pat: "Paternity leave", unpaid: "Unpaid leave", latein: "Come in late", early: "Leave early", advance: "Salary advance", other: "Other",
+    welcome: "Apply for leave or advance", welcomeP: "Enter your name as it appears on your payslip. This phone remembers it.", name: "Full name", start: "Continue",
+    apply: "Apply", mine: "My requests", settings: "Settings", type: "What do you need?", length: "How long",
     full: "Full day", am: "Morning", pm: "Afternoon", amT: "8:30 to 12:00", pmT: "1:00 to 5:00", from: "First day", to: "Last day", date: "Date",
     reason: "Reason", send: "Open email to send", sendP: "Your email app opens with everything filled in. Tap Send there. The office gets it straight away.",
-    eReason: "Write the reason for your leave.", eType: "Choose the type of leave.", eDate: "Choose the date.", eOrder: "The last day is before the first day.", eName: "Enter your full name.",
+    eReason: "Write the reason for your request.", eType: "Choose what you need.", eDate: "Choose the date.", eOrder: "The last day is before the first day.", eName: "Enter your full name.",
     none: "No requests yet.", didSend: "Did you tap Send in your email?", yes: "Yes, sent", no: "No, open it again", sent: "Sent to office", del: "Delete",
     answer: "The office replies to your email with approved or not approved.", lang: "Language", save: "Save",
     eLong: "One request can cover up to 120 days. Send a second request for the rest.",
     mcNote: "Attach your MC: after your email opens, add a photo of the MC before you tap Send. Or give the MC to the office.",
     lateinT: "Time you will come in", earlyT: "Time you will leave", hrNote: "If approved, pay for the hours you are away is deducted. Your annual leave is not used.", eTime: "Choose a time between 8:30 am and 5:00 pm.",
+    amount: "Amount (RM)", eAmount: "Enter the amount in ringgit, for example 300.", advNote: "You can ask for up to half of the pay you have earned so far this month. The office checks the amount. If approved, all of it is taken off this month's pay. No interest.",
     help: "Email did not open?", helpP: "Send this from your own email to the office. Copy both parts.", to2: "Send to", text: "Message", copyTo: "Copy email address", copyText: "Copy message", copied: "Copied",
   },
   ms: {
-    al: "Cuti tahunan", sick: "Cuti sakit (MC)", hosp: "Cuti hospital", mat: "Cuti bersalin", pat: "Cuti paterniti", unpaid: "Cuti tanpa gaji", latein: "Masuk lewat", early: "Balik awal", other: "Lain-lain",
-    welcome: "Mohon cuti", welcomeP: "Masukkan nama anda seperti dalam slip gaji. Telefon ini akan mengingatinya.", name: "Nama penuh", start: "Teruskan",
-    apply: "Mohon cuti", mine: "Permohonan saya", settings: "Tetapan", type: "Jenis cuti", length: "Tempoh",
+    al: "Cuti tahunan", sick: "Cuti sakit (MC)", hosp: "Cuti hospital", mat: "Cuti bersalin", pat: "Cuti paterniti", unpaid: "Cuti tanpa gaji", latein: "Masuk lewat", early: "Balik awal", advance: "Pendahuluan gaji", other: "Lain-lain",
+    welcome: "Mohon cuti atau pendahuluan", welcomeP: "Masukkan nama anda seperti dalam slip gaji. Telefon ini akan mengingatinya.", name: "Nama penuh", start: "Teruskan",
+    apply: "Mohon", mine: "Permohonan saya", settings: "Tetapan", type: "Apa yang anda perlukan?", length: "Tempoh",
     full: "Sehari penuh", am: "Pagi", pm: "Petang", amT: "8:30 hingga 12:00", pmT: "1:00 hingga 5:00", from: "Hari pertama", to: "Hari terakhir", date: "Tarikh",
     reason: "Sebab", send: "Buka emel untuk hantar", sendP: "Aplikasi emel dibuka dengan semua maklumat siap diisi. Tekan Hantar di situ. Pejabat akan terus menerimanya.",
-    eReason: "Tulis sebab anda memohon cuti.", eType: "Pilih jenis cuti.", eDate: "Pilih tarikh.", eOrder: "Hari terakhir adalah sebelum hari pertama.", eName: "Masukkan nama penuh.",
+    eReason: "Tulis sebab permohonan anda.", eType: "Pilih apa yang anda perlukan.", eDate: "Pilih tarikh.", eOrder: "Hari terakhir adalah sebelum hari pertama.", eName: "Masukkan nama penuh.",
     none: "Belum ada permohonan.", didSend: "Adakah anda sudah tekan Hantar dalam emel?", yes: "Ya, sudah", no: "Belum, buka semula", sent: "Dihantar ke pejabat", del: "Padam",
     answer: "Pejabat akan membalas emel anda sama ada diluluskan atau tidak.", lang: "Bahasa", save: "Simpan",
     eLong: "Satu permohonan boleh meliputi sehingga 120 hari. Hantar permohonan kedua untuk baki hari.",
     mcNote: "Lampirkan MC: selepas emel dibuka, tambah gambar MC sebelum tekan Hantar. Atau serahkan MC kepada pejabat.",
     lateinT: "Waktu anda akan masuk", earlyT: "Waktu anda akan balik", hrNote: "Jika diluluskan, gaji untuk jam anda tiada akan dipotong. Cuti tahunan anda tidak digunakan.", eTime: "Pilih waktu antara 8:30 pagi dan 5:00 petang.",
+    amount: "Jumlah (RM)", eAmount: "Masukkan jumlah dalam ringgit, contohnya 300.", advNote: "Anda boleh memohon sehingga separuh daripada gaji yang telah anda peroleh setakat ini pada bulan ini. Pejabat akan menyemak jumlahnya. Jika diluluskan, semuanya akan dipotong daripada gaji bulan ini. Tiada faedah dikenakan.",
     help: "Emel tidak dibuka?", helpP: "Hantar ini daripada emel anda sendiri kepada pejabat. Salin kedua-dua bahagian.", to2: "Hantar kepada", text: "Mesej", copyTo: "Salin alamat emel", copyText: "Salin mesej", copied: "Disalin",
   },
 };
-const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", "other"], NEEDS_MC = ["sick", "hosp"], HOURS = ["latein", "early"];
-const blank = () => ({ type: "", portion: "full", from: "", to: "", time: "", note: "" });
+const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", "advance", "other"], NEEDS_MC = ["sick", "hosp"], HOURS = ["latein", "early"];
+const blank = () => ({ type: "", portion: "full", from: "", to: "", time: "", amount: "", note: "" });
 const KEY = "staff-leave";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
 const S = Object.assign({ lang: "en", name: "", form: blank(), reqs: [] }, load());
@@ -90,11 +92,19 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const fmt = d => new Date(d + "T00:00").toLocaleDateString(S.lang === "ms" ? "ms-MY" : "en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const fmtEn = d => new Date(d + "T00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 const t12 = v => { const [h, m] = v.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+// "RM 1,200.50" -> 1200.5; anything unclear -> 0
+const money = v => { const x = String(v ?? "").replace(/^\s*rm/i, "").replace(/\s/g, ""); return /^(\d{1,6}|\d{1,3},\d{3})(\.\d{1,2})?$/.test(x) ? +x.replace(",", "") : 0; };
+const rm = v => "RM " + Number(v).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const range = (r, f) => r.from === r.to ? f(r.from) : `${f(r.from)} – ${f(r.to)}`;
 
 // What the payroll app reads (ML_LINE in payroll/app/ui.js). The Android app sends the same text: change all three together.
 // The email is always in English for the office; the LEAVE-APP line is the part that is parsed.
 function compose(r) {
+  if (r.type === "advance") return {
+    subject: `Salary advance request - ${S.name} - ${rm(r.amount)}`,
+    body: `Salary advance request\n\nName: ${S.name}\nRequest: Salary advance of ${rm(r.amount)}\nDate: ${fmtEn(r.from)}\nReason: ${r.note}\n\nPlease do not change the line below.\nLEAVE-APP/1 id=${r.id} type=advance from=${r.from} to=${r.from} portion=full amount=${r.amount.toFixed(2)} end\n`,
+  };
   const half = r.portion === "full" ? "" : r.portion === "am" ? " (morning half day)" : " (afternoon half day)";
   const label = T.en[r.type] + half + (r.time ? ` (${r.type === "latein" ? "in by" : "out at"} ${t12(r.time)})` : "");
   return {
@@ -113,18 +123,18 @@ const V = {
   settings: () => `<h1>${t("settings")}</h1><form id="setup" novalidate>${langPick()}
     <div class="f"><label for="name">${t("name")}</label><input id="name" autocomplete="name" autocapitalize="characters" maxlength="80" value="${esc(S.name)}"></div>${errHTML()}<button class="pri">${t("save")}</button></form>`,
   apply: () => {
-    const f = S.form, hr = HOURS.includes(f.type), half = hr || f.portion !== "full";
-    return `<div class="top"><span class="mut">${esc(S.name)}</span><button class="link" data-go="settings">${t("settings")}</button></div><h1>${t("apply")}</h1><form id="apply" novalidate>
+    const f = S.form, adv = f.type === "advance", hr = HOURS.includes(f.type), half = hr || f.portion !== "full";
+    return `<div class="top"><span class="mut">${esc(S.name)}</span><button class="link" data-go="settings">${t("settings")}</button></div><h1>${t("welcome")}</h1><form id="apply" novalidate>
     <fieldset><legend>${t("type")}</legend><div class="opts">${TYPES.map(k => radio("type", k, t(k), f.type === k)).join("")}</div></fieldset>
-    ${hr ? "" : `<fieldset><legend>${t("length")}</legend><div class="opts three">${radio("portion", "full", t("full"), !half)}${["am", "pm"].map(p => radio("portion", p, `${t(p)}<small>${t(p + "T")}</small>`, f.portion === p)).join("")}</div></fieldset>`}
-    <div class="f ${half && !hr ? "" : "two"}"><div><label for="from">${t(half ? "date" : "from")}</label><input id="from" type="date" value="${f.from}"></div>${hr ? `<div><label for="time">${t(f.type + "T")}</label><input id="time" type="time" value="${esc(f.time)}"></div>` : half ? "" : `<div><label for="to">${t("to")}</label><input id="to" type="date" min="${f.from}" value="${f.to}"></div>`}</div>
+    ${hr || adv ? "" : `<fieldset><legend>${t("length")}</legend><div class="opts three">${radio("portion", "full", t("full"), !half)}${["am", "pm"].map(p => radio("portion", p, `${t(p)}<small>${t(p + "T")}</small>`, f.portion === p)).join("")}</div></fieldset>`}
+    ${adv ? `<div class="f"><label for="amount">${t("amount")}</label><input id="amount" inputmode="decimal" autocomplete="off" maxlength="12" value="${esc(f.amount)}"></div>` : `<div class="f ${half && !hr ? "" : "two"}"><div><label for="from">${t(half ? "date" : "from")}</label><input id="from" type="date" value="${f.from}"></div>${hr ? `<div><label for="time">${t(f.type + "T")}</label><input id="time" type="time" value="${esc(f.time)}"></div>` : half ? "" : `<div><label for="to">${t("to")}</label><input id="to" type="date" min="${f.from}" value="${f.to}"></div>`}</div>`}
     <div class="f"><label for="note">${t("reason")}</label><textarea id="note" required maxlength="200">${esc(f.note)}</textarea></div>
-    ${hr ? `<p class="mc">${t("hrNote")}</p>` : ""}
+    ${hr || adv ? `<p class="mc">${t(adv ? "advNote" : "hrNote")}</p>` : ""}
     ${NEEDS_MC.includes(f.type) ? `<p class="mc">${t("mcNote")}</p>` : ""}
     ${errHTML()}<button class="pri">${t("send")}</button><p class="mut" style="margin-top:12px">${t("sendP")}</p></form>`;
   },
   mine: () => `<h1>${t("mine")}</h1>${S.reqs.length ? `<p class="mut">${t("answer")}</p>` : `<p>${t("none")}</p>`}${S.reqs.slice().reverse().map(r => `<section class="req"><h2>${t(r.type)}</h2>
-    <p>${range(r, fmt)}${r.time ? ` · ${t12(r.time)}` : r.portion === "full" ? "" : ` · ${t(r.portion)}`}</p>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ""}
+    <p>${range(r, fmt)}${r.amount ? ` · ${rm(r.amount)}` : r.time ? ` · ${t12(r.time)}` : r.portion === "full" ? "" : ` · ${t(r.portion)}`}</p>${r.note ? `<p class="mut">${esc(r.note)}</p>` : ""}
     ${!r.sent && NEEDS_MC.includes(r.type) ? `<p class="mc">${t("mcNote")}</p>` : ""}
     ${r.sent ? `<p class="ok">${t("sent")}</p>` : `<div class="ask"><b>${t("didSend")}</b><div class="two"><button data-act="yes" data-id="${r.id}">${t("yes")}</button><button data-act="again" data-id="${r.id}">${t("no")}</button></div><details><summary>${t("help")}</summary><p>${t("helpP")}</p><b>${t("to2")}</b><p class="copy">${esc(OFFICE_EMAIL)}</p><button data-act="copyTo" data-id="${r.id}">${t("copyTo")}</button><b>${t("text")}</b><p class="copy">${esc(compose(r).body)}</p><button data-act="copyText" data-id="${r.id}">${t("copyText")}</button></details><button class="link" data-act="del" data-id="${r.id}">${t("del")}</button></div>`}</section>`).join("")}`,
 };
@@ -148,9 +158,14 @@ async function copy(text) {
   const x = document.createElement("textarea"); x.value = text; document.body.append(x); x.select(); document.execCommand("copy"); x.remove();
 }
 
+function send(x) {
+  const r = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...x, note: S.form.note.trim().replace(/\s+/g, " "), sent: false };
+  open(r);
+  S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); save(); go("mine");
+}
 document.addEventListener("input", e => {
   const x = e.target;
-  if (["from", "to", "time", "note"].includes(x.id)) { S.form[x.id] = x.value; save(); }
+  if (["from", "to", "time", "amount", "note"].includes(x.id)) { S.form[x.id] = x.value; save(); }
 });
 document.addEventListener("change", e => {
   const x = e.target;
@@ -168,14 +183,18 @@ document.addEventListener("submit", e => {
   }
   const f = S.form, hr = HOURS.includes(f.type), portion = hr ? "full" : f.portion, to = !hr && portion === "full" ? f.to : f.from;
   if (!f.type) return fail(t("eType"));
+  if (f.type === "advance") {
+    const amount = money(f.amount);
+    if (!(amount > 0)) return fail(t("eAmount"));
+    if (f.note.trim().length < 3) return fail(t("eReason"));
+    return send({ type: "advance", portion: "full", from: today(), to: today(), amount });
+  }
   if (!f.from || !to) return fail(t("eDate"));
   if (hr && !(f.time > "08:30" && f.time < "17:00")) return fail(t("eTime"));
   if (to < f.from) return fail(t("eOrder"));
   if ((Date.parse(to) - Date.parse(f.from)) / 864e5 > 120) return fail(t("eLong")); // the payroll reader skips longer ones
   if (f.note.trim().length < 3) return fail(t("eReason"));
-  const r = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: f.type, portion, from: f.from, to, ...(hr ? { time: f.time } : {}), note: f.note.trim().replace(/\s+/g, " "), sent: false };
-  open(r);
-  S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); save(); go("mine");
+  send({ type: f.type, portion, from: f.from, to, ...(hr ? { time: f.time } : {}) });
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
