@@ -85,7 +85,7 @@ const T = {
     help: "Emel tidak dibuka?", helpP: "Hantar ini daripada emel anda sendiri kepada pejabat. Salin kedua-dua bahagian.", to2: "Hantar kepada", text: "Mesej", copyTo: "Salin alamat emel", copyText: "Salin mesej", copied: "Disalin",
   },
 };
-const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", "advance", "other"], NEEDS_MC = ["sick", "hosp"], HOURS = ["latein", "early"];
+const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", "advance"], NEEDS_MC = ["sick", "hosp"], HOURS = ["latein", "early"];
 const blank = () => ({ type: "", portion: "full", from: "", to: "", time: "", amount: "", note: "" });
 const KEY = "staff-leave";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
