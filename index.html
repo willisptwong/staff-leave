@@ -37,7 +37,7 @@ details{margin-top:10px}summary{min-height:44px;padding:10px 0;color:var(--g);fo
 .copy{background:var(--bg);border-radius:8px;padding:10px;margin:4px 0 8px!important;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}details button{width:100%;margin-bottom:14px}
 .req{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
 .req p{margin:4px 0 0}.ask{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.ask .two{margin-top:8px}.ok{color:var(--g);font-weight:600}
+.ask .two{margin-top:8px}.bal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 20px}.bal h2{margin-bottom:6px}.bal p{margin:0 0 10px}.bal input{margin-bottom:10px}.bal .big{font-size:24px;font-weight:700;margin:0}.bal .act{width:100%;border-color:var(--g);color:var(--g)}.bal dl{margin:12px 0 10px;border-top:1px solid var(--line)}.bal dl div{padding:8px 0;border-bottom:1px solid var(--line)}.bal dt{font-weight:600}.bal dd{margin:0}.ok{color:var(--g);font-weight:600}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
 nav button{border:0;border-radius:0;min-height:62px;background:none;color:var(--mut);border-top:3px solid transparent}
 nav button[aria-current=page]{color:var(--g);border-top-color:var(--g)}
@@ -67,6 +67,9 @@ const T = {
     lateinT: "Time you will come in", earlyT: "Time you will leave", hrNote: "If approved, pay for the hours you are away is deducted. Your annual leave is not used.", eTime: "Choose a time between 8:30 am and 5:00 pm.",
     amount: "Amount (RM)", eAmount: "Enter the amount in ringgit, for example 300.", advNote: "You can ask for up to half of the pay you have earned so far this month. The office checks the amount. If approved, all of it is taken off this month's pay.",
     alNote: "<b>If you ask for more annual leave than you have earned, the extra days become unpaid leave.</b> The office's reply shows which days are paid and which are not.",
+    bTitle: "See your leave balance", bP: "We email you a code, so only you can see your balance. Use the email the office has for you.", bSend: "Email me a code", bSent: "If the office has this email for you, a code is on its way to", bHelp: "Nothing after 2 minutes? Check your spam folder, or ask the office to save your email. You can still apply without this.", bCode: "6-digit code", bShow: "Show my balance", bOther: "Use another email or get a new code",
+    bLeft: "Annual leave left", bOn: "on", bDays: "day(s)", bPaid: "Annual leave, paid", bUnpaid: "Unpaid leave, not paid", bWhy: "You have asked for more than you have earned, so the extra days become unpaid leave.", bFits: "All of these days are covered by your annual leave.", bNone: "There are no working days to take in these dates.", bYear: "Your balance can only be checked for dates in", bNote: "Requests still waiting for approval are not counted. The office makes the final check.", bNot: "Not you? Remove from this phone", bLoad: "Loading your balance…", bFail: "Your balance could not be loaded. You can still apply.", bRetry: "Try again",
+    bE_email: "Enter your email address, for example ali@gmail.com.", bE_code: "That code is wrong or too old. Check it, or get a new one.", bE_wait: "A code was just sent, or too many were asked for. Wait a minute and try again. After 5 codes, wait 6 hours.", bE_busy: "No more codes can be sent today. You can still apply without this.", bE_auth: "Please get a new code to see your balance.", bE_net: "That did not work. Check your internet and try again.",
     help: "Email did not open?", helpP: "Send this from your own email to the office. Copy both parts.", to2: "Send to", text: "Message", copyTo: "Copy email address", copyText: "Copy message", copied: "Copied",
   },
   ms: {
@@ -84,6 +87,9 @@ const T = {
     lateinT: "Waktu anda akan masuk", earlyT: "Waktu anda akan balik", hrNote: "Jika diluluskan, gaji untuk jam anda tiada akan dipotong. Cuti tahunan anda tidak digunakan.", eTime: "Pilih waktu antara 8:30 pagi dan 5:00 petang.",
     amount: "Jumlah (RM)", eAmount: "Masukkan jumlah dalam ringgit, contohnya 300.", advNote: "Anda boleh memohon sehingga separuh daripada gaji yang telah anda peroleh setakat ini pada bulan ini. Pejabat akan menyemak jumlahnya. Jika diluluskan, semuanya akan dipotong daripada gaji bulan ini.",
     alNote: "<b>Jika anda memohon lebih daripada cuti tahunan yang telah anda peroleh, hari yang lebih menjadi cuti tanpa gaji.</b> Balasan pejabat menunjukkan hari yang bergaji dan hari yang tidak bergaji.",
+    bTitle: "Lihat baki cuti anda", bP: "Kami menghantar kod melalui emel supaya hanya anda boleh melihat baki anda. Gunakan emel yang ada dalam rekod pejabat.", bSend: "Hantar kod ke emel saya", bSent: "Jika pejabat mempunyai emel ini untuk anda, kod sedang dihantar ke", bHelp: "Tiada emel selepas 2 minit? Semak folder spam, atau minta pejabat menyimpan emel anda. Anda masih boleh memohon tanpa langkah ini.", bCode: "Kod 6 angka", bShow: "Tunjukkan baki saya", bOther: "Guna emel lain atau dapatkan kod baharu",
+    bLeft: "Baki cuti tahunan", bOn: "pada", bDays: "hari", bPaid: "Cuti tahunan, bergaji", bUnpaid: "Cuti tanpa gaji, tidak dibayar", bWhy: "Anda memohon lebih daripada yang telah anda peroleh, jadi hari yang lebih menjadi cuti tanpa gaji.", bFits: "Semua hari ini diliputi oleh cuti tahunan anda.", bNone: "Tiada hari bekerja untuk diambil pada tarikh ini.", bYear: "Baki anda hanya boleh disemak untuk tarikh dalam tahun", bNote: "Permohonan yang masih menunggu kelulusan tidak dikira. Pejabat membuat semakan akhir.", bNot: "Bukan anda? Buang daripada telefon ini", bLoad: "Memuatkan baki anda…", bFail: "Baki anda tidak dapat dimuatkan. Anda masih boleh memohon.", bRetry: "Cuba lagi",
+    bE_email: "Masukkan alamat emel anda, contohnya ali@gmail.com.", bE_code: "Kod itu salah atau sudah tamat. Semak semula, atau dapatkan kod baharu.", bE_wait: "Kod baru sahaja dihantar, atau terlalu banyak diminta. Tunggu seminit dan cuba lagi. Selepas 5 kod, tunggu 6 jam.", bE_busy: "Tiada lagi kod boleh dihantar hari ini. Anda masih boleh memohon tanpa langkah ini.", bE_auth: "Sila dapatkan kod baharu untuk melihat baki anda.", bE_net: "Tidak berjaya. Semak internet anda dan cuba lagi.",
     help: "Emel tidak dibuka?", helpP: "Hantar ini daripada emel anda sendiri kepada pejabat. Salin kedua-dua bahagian.", to2: "Hantar kepada", text: "Mesej", copyTo: "Salin alamat emel", copyText: "Salin mesej", copied: "Disalin",
   },
 };
@@ -91,7 +97,9 @@ const TYPES = ["al", "sick", "hosp", "unpaid", "latein", "early", "mat", "pat", 
 const blank = () => ({ type: "", portion: "full", from: "", to: "", time: "", amount: "", note: "" });
 const KEY = "staff-leave";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
-const S = Object.assign({ lang: "en", name: "", email: "", form: blank(), reqs: [] }, load());
+const S = Object.assign({ lang: "en", name: "", email: "", form: blank(), reqs: [], pass: "" }, load());
+// Own leave balance. The phone keeps only a pass (S.pass), never the balance itself.
+const B = { data: null, step: "", email: "", busy: false, err: "", fail: false };
 let mcFile = null, busy = false; // the MC is never saved on the phone
 let view = S.name ? "apply" : "setup", err = "";
 const t = k => T[S.lang][k];
@@ -117,13 +125,64 @@ function compose(r) {
   const label = T.en[r.type] + half + (r.time ? ` (${r.type === "latein" ? "in by" : "out at"} ${t12(r.time)})` : "");
   return {
     subject: `Leave request - ${S.name} - ${label} - ${range(r, fmtEn)}`,
-    body: `Leave request\n\nName: ${S.name}\nLeave: ${label}\nDate: ${range(r, fmtEn)}\nReason: ${r.note || "-"}\n\nPlease do not change the line below.\nLEAVE-APP/1 id=${r.id} type=${r.type} from=${r.from} to=${r.to} portion=${r.portion}${r.time ? ` time=${r.time}` : ""} end\n`,
+    body: `Leave request\n\nName: ${S.name}\nLeave: ${label}\nDate: ${range(r, fmtEn)}\n${r.saw ? `Form showed: ${r.saw[0]} annual + ${r.saw[1]} unpaid\n` : ""}Reason: ${r.note || "-"}\n\nPlease do not change the line below.\nLEAVE-APP/1 id=${r.id} type=${r.type} from=${r.from} to=${r.to} portion=${r.portion}${r.time ? ` time=${r.time}` : ""} end\n`,
   };
 }
 
 const radio = (name, v, html, on) => `<label><input type="radio" name="${name}" value="${v}" ${on ? "checked" : ""}><span>${html}</span></label>`;
 const langPick = () => `<fieldset><legend>${t("lang")}</legend><div class="opts">${radio("lang", "en", "English", S.lang === "en")}${radio("lang", "ms", "Bahasa Melayu", S.lang === "ms")}</div></fieldset>`;
 const errHTML = () => `<p class="err" role="alert" id="err" ${err ? "" : "hidden"}>${esc(err)}</p>`;
+
+// Splits the days the same way as leaveSplit in the payroll app: a day is annual only if the leave earned by the day before covers it. The payroll app decides again when the office approves.
+function splitDays(b, from, to, portion) {
+  const Y = String(b.y), al = [], unpaid = [], all = [], each = portion === "full" ? 1 : b[portion]; let used = b.t;
+  if (from.slice(0, 4) !== Y || to.slice(0, 4) !== Y) return null;
+  for (let x = Date.parse(from); x <= Date.parse(to); x += 864e5) {
+    const d = new Date(x), k = d.toISOString().slice(5, 10);
+    if (!d.getUTCDay() || b.o.includes(k) || b.h.some(h => h[0] === k && (h[1] === "full" || portion === "full" || h[1] === portion))) continue;
+    all.push(Y + "-" + k);
+    if (Math.round((earnedOn(b, k) - used) * 100) / 100 + 0.001 >= each) { used += each; al.push(Y + "-" + k); } else unpaid.push(Y + "-" + k);
+  }
+  return { al, unpaid, all };
+}
+const earnedOn = (b, k) => b.s.reduce((a, s) => s[0] <= k ? s[1] : a, 0);
+const num = x => String(Math.floor(x * 10 + 1e-6) / 10);
+const dayN = (a, portion) => a.length * (portion === "full" ? 1 : 0.5);
+const runs = (part, all) => { const o = []; let last = -2; for (const d of part) { const i = all.indexOf(d); if (i === last + 1) o[o.length - 1].to = d; else o.push({ from: d, to: d }); last = i; } return o.map(r => range(r, fmt)).join(", "); };
+const asked = () => { const f = S.form, to = f.portion === "full" ? f.to : f.from; return f.from && to && to >= f.from && (Date.parse(to) - Date.parse(f.from)) / 864e5 <= 120 ? { from: f.from, to, portion: f.portion } : null; };
+function balInner() {
+  const er = B.err ? `<p class="err" role="alert">${t("bE_" + B.err)}</p>` : "", b = B.data;
+  if (b) {
+    const q = asked(), now = today(), Y = String(b.y), day = q && q.from.startsWith(Y) ? q.from : now < Y + "-01-01" ? Y + "-01-01" : now > Y + "-12-31" ? Y + "-12-31" : now, left = Math.max(0, earnedOn(b, day.slice(5)) - b.t), s = q && splitDays(b, q.from, q.to, q.portion);
+    const row = (k, a) => a.length ? `<div><dt>${t(k)}: ${dayN(a, q.portion)} ${t("bDays")}</dt><dd>${runs(a, s.all)}</dd></div>` : "";
+    return `<h2>${esc(b.n)}</h2><p>${t("bLeft")} ${t("bOn")} ${fmt(day)}</p><p class="big">${num(left)} ${t("bDays")}</p>${q && !s ? `<p>${t("bYear")} ${Y}.</p>` : s && !s.all.length ? `<p>${t("bNone")}</p>` : s ? `<dl>${row("bPaid", s.al)}${row("bUnpaid", s.unpaid)}</dl><p><b>${t(s.unpaid.length ? "bWhy" : "bFits")}</b></p>` : ""}<p class="mut">${t("bNote")}</p><button type="button" class="link" data-act="balOut">${t("bNot")}</button>`;
+  }
+  if (S.pass) return B.fail ? `<p>${t("bFail")}</p><button type="button" class="act" data-act="balLoad">${t("bRetry")}</button>` : `<p role="status">${t("bLoad")}</p>`;
+  if (B.step === "code") return `<h2>${t("bTitle")}</h2><p>${t("bSent")} <b>${esc(B.email)}</b>.</p><label for="bcode">${t("bCode")}</label><input id="bcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6">${er}<button type="button" class="act" data-act="balCheck" ${B.busy ? "disabled" : ""}>${t(B.busy ? "bLoad" : "bShow")}</button><p class="mut" style="margin-top:10px">${t("bHelp")}</p><button type="button" class="link" data-act="balBack">${t("bOther")}</button>`;
+  return `<h2>${t("bTitle")}</h2><p class="mut">${t("bP")}</p><label for="bemail">${t("email")}</label><input id="bemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="100" value="${esc(B.email || S.email)}">${er}<button type="button" class="act" data-act="balCode" ${B.busy ? "disabled" : ""}>${t(B.busy ? "sending" : "bSend")}</button>`;
+}
+const balShow = focus => { const x = document.getElementById("bal"); if (!x) return; x.innerHTML = balInner(); const n = document.getElementById("alNote"); if (n) n.hidden = !!B.data; if (focus) document.getElementById(focus)?.focus(); };
+async function ask(o) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try { return await (await fetch(MC_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: stop.signal, body: JSON.stringify(o) })).json(); } catch (e) { return { ok: false, error: "net" }; } finally { clearTimeout(timer); }
+}
+const balErr = j => ["email", "code", "wait", "busy", "auth"].includes(j.error) ? j.error : "net";
+async function balLoad() {
+  if (!S.pass || B.busy || B.data) return; B.busy = true; B.fail = false; const pass = S.pass, j = await ask({ act: "balance", token: pass }); B.busy = false;
+  if (S.pass !== pass) return; if (j.ok && j.bal) B.data = j.bal; else if (j.error === "auth") { S.pass = ""; B.err = "auth"; save(); } else B.fail = true;
+  balShow();
+}
+async function balCode() {
+  const email = document.getElementById("bemail").value.trim().toLowerCase(); B.email = email; B.err = "";
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) { B.err = "email"; return balShow("bemail"); }
+  B.busy = true; balShow(); const j = await ask({ act: "code", email }); B.busy = false; if (j.ok) B.step = "code"; else B.err = balErr(j); balShow(j.ok ? "bcode" : "bemail");
+}
+async function balCheck() {
+  const code = document.getElementById("bcode").value.replace(/\D/g, ""); B.err = ""; if (code.length !== 6) { B.err = "code"; return balShow("bcode"); }
+  B.busy = true; balShow(); const j = await ask({ act: "check", email: B.email, code }); B.busy = false;
+  if (j.ok && j.bal && j.token) { S.pass = j.token; B.data = j.bal; B.step = ""; S.email = S.email || B.email; save(); } else { B.err = balErr(j); if (B.err === "auth") B.step = ""; } balShow(B.err === "code" ? "bcode" : "");
+}
+const balOut = () => { S.pass = ""; Object.assign(B, { data: null, step: "", email: "", err: "", fail: false }); save(); };
 
 const V = {
   setup: () => `<h1>${t("welcome")}</h1><p>${t("welcomeP")}</p><form id="setup" novalidate>${langPick()}
@@ -136,8 +195,9 @@ const V = {
     <fieldset><legend>${t("type")}</legend><div class="opts">${TYPES.map(k => radio("type", k, t(k), f.type === k)).join("")}</div></fieldset>
     ${hr || adv ? "" : `<fieldset><legend>${t("length")}</legend><div class="opts three">${radio("portion", "full", t("full"), !half)}${["am", "pm"].map(p => radio("portion", p, `${t(p)}<small>${t(p + "T")}</small>`, f.portion === p)).join("")}</div></fieldset>`}
     ${adv ? `<div class="f"><label for="amount">${t("amount")}</label><input id="amount" inputmode="decimal" autocomplete="off" maxlength="12" value="${esc(f.amount)}"></div>` : `<div class="f ${half && !hr ? "" : "two"}"><div><label for="from">${t(half ? "date" : "from")}</label><input id="from" type="date" value="${f.from}"></div>${hr ? `<div><label for="time">${t(f.type + "T")}</label><input id="time" type="time" value="${esc(f.time)}"></div>` : half ? "" : `<div><label for="to">${t("to")}</label><input id="to" type="date" min="${f.from}" value="${f.to}"></div>`}</div>`}
+    ${f.type === "al" ? `<section class="bal" id="bal" aria-live="polite">${balInner()}</section>` : ""}
     <div class="f"><label for="note">${t("reason")}</label><textarea id="note" required maxlength="200">${esc(f.note)}</textarea></div>
-    ${hr || adv || f.type === "al" ? `<p class="mc">${t(adv ? "advNote" : hr ? "hrNote" : "alNote")}</p>` : ""}
+    ${hr || adv || f.type === "al" ? `<p class="mc" ${f.type === "al" ? `id="alNote" ${B.data ? "hidden" : ""}` : ""}>${t(adv ? "advNote" : hr ? "hrNote" : "alNote")}</p>` : ""}
     ${med ? `<div class="f"><label for="mc">${t("mcLabel")}</label><div class="pick"><input id="mc" type="file" accept="image/*,application/pdf" required><span class="${mcFile ? "ok" : ""}">${mcFile ? `✓ ${esc(mcFile.name)}` : t("mcPick")}</span></div><p class="mut" style="margin:8px 0 0">${t("mcNote")}</p></div>
     <div class="f"><label for="email">${t("email")}</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="100" value="${esc(S.email)}"><p class="mut" style="margin:8px 0 0">${t("emailP")}</p></div>` : ""}
     ${errHTML()}<button class="pri" ${busy ? "disabled" : ""}>${t(busy ? "sending" : med ? "sendMc" : "send")}</button>${med ? "" : `<p class="mut" style="margin-top:12px">${t("sendP")}</p>`}</form>`;
@@ -152,6 +212,7 @@ function render() {
   const nav = document.getElementById("nav");
   nav.hidden = view === "setup";
   nav.innerHTML = ["apply", "mine"].map(k => `<button data-go="${k}" ${view === k ? 'aria-current="page"' : ""}>${t(k)}</button>`).join("");
+  if (view === "apply" && S.form.type === "al" && S.pass && !B.data && !B.fail) balLoad();
 }
 const go = v => { view = v; err = ""; render(); scrollTo(0, 0); };
 const fail = m => { err = m; render(); document.getElementById("err").scrollIntoView({ block: "center" }); };
@@ -200,7 +261,7 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 function send(x) {
   const r = { id: newId(), ...x, note: S.form.note.trim().replace(/\s+/g, " "), sent: false };
   open(r);
-  S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); save(); go("mine");
+  S.reqs = [...S.reqs, r].slice(-60); S.form = blank(); B.data = null; save(); go("mine");
 }
 document.addEventListener("input", e => {
   const x = e.target;
@@ -217,13 +278,16 @@ document.addEventListener("change", e => {
     if (f.size > 10 * 1024 * 1024 && !/^image\/(jpeg|png|webp)/.test(f.type)) return fail(t("eMcBig"));
     mcFile = f; err = ""; render(); return;
   }
+  if (x.id === "to") balShow();
   if (x.id === "from") { if (!S.form.to || S.form.to < x.value) S.form.to = x.value; err = ""; save(); render(); }
 });
+document.addEventListener("keydown", e => { const k = { bemail: balCode, bcode: balCheck }[e.target.id]; if (e.key === "Enter" && k) { e.preventDefault(); if (!B.busy) k(); } });
 document.addEventListener("submit", e => {
   e.preventDefault(); if (busy) return;
   if (e.target.getAttribute("id") === "setup") {
     const name = document.getElementById("name").value.trim().replace(/\s+/g, " ");
     if (!name) return fail(t("eName"));
+    if (S.name && S.name !== name) balOut(); // someone else may be using this phone
     S.name = name;
     save(); return go("apply");
   }
@@ -245,12 +309,18 @@ document.addEventListener("submit", e => {
     if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(S.email)) return fail(t("eEmail"));
     return sendMedical({ type: f.type, portion, from: f.from, to });
   }
-  send({ type: f.type, portion, from: f.from, to, ...(hr ? { time: f.time } : {}) });
+  const s = f.type === "al" && B.data && splitDays(B.data, f.from, to, portion);
+  send({ type: f.type, portion, from: f.from, to, ...(s && s.all.length ? { saw: [dayN(s.al, portion), dayN(s.unpaid, portion)] } : {}), ...(hr ? { time: f.time } : {}) });
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || busy) return;
   if (b.dataset.go) return go(b.dataset.go);
   const a = b.dataset.act, r = S.reqs.find(x => x.id === b.dataset.id);
+  if (a === "balCode") return balCode();
+  if (a === "balCheck") return balCheck();
+  if (a === "balLoad") { balLoad(); return balShow(); }
+  if (a === "balBack") { B.step = ""; B.err = ""; return balShow("bemail"); }
+  if (a === "balOut") { balOut(); return balShow(); }
   if (a === "yes") { r.sent = true; save(); render(); }
   if (a === "again") open(r);
   if (a === "copyTo" || a === "copyText") copy(a === "copyTo" ? OFFICE_EMAIL : compose(r).body).then(() => { b.textContent = t("copied"); });
